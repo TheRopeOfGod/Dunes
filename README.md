@@ -1,10 +1,3 @@
-# Courier Rising
-## The Indigo Seal
+# Dunes — The Ashes of Home
 
-A short 3D delivery game set on the rooftops of Baghdad. Recover three pages, then follow the gold marker to the court. Progress saves at checkpoints when browser storage is available.
-
-Open index.html in a WebGL2 browser. The game runs offline. Move with WASD, drag to look, hold Shift to run into a wall and climb, press Space to jump and Escape to pause. Touch controls appear on mobile.
-
-## Development
-
-Run `npm ci` then `npm run build` with Node.js 20 or later to rebuild index.html. The articulated courier comes from the Courier Motion preview. The bundled Three.js license appears at the end of index.html.
+Serve the repository root over HTTP. The index applies Dunes-specific scene, rendering and campaign changes to the unmodified game-base.html from D revision 2077223. The older standalone edition is retained as index 5.html for archival purposes. The campaign uses fictional events and optional alternate endings. Narration generated with Piper en_US-ryan-medium.
