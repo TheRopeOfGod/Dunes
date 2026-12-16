@@ -26,8 +26,10 @@ with sync_playwright() as pw:
   print('Rendered',img.size,img.getextrema())
   assert len(set(img.resize((96,64)).getdata()))>120
   p.evaluate("document.getElementById('journal').click()")
-  p.get_by_role('button',name='The Ashes of Home',exact=True).evaluate('b=>b.click()')
-  p.wait_for_selector('text=Track this chapter')
+  campaign=p.locator('#overlay button[data-answer="0"]')
+  assert campaign.text_content().strip()=='The Ashes of Home'
+  campaign.click()
+  p.locator('#overlay button[data-answer="0"]').filter(has_text='Track this chapter').wait_for()
   assert not errors,errors
   print('Campaign passed')
  except:
