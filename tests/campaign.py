@@ -12,10 +12,11 @@ with sync_playwright() as pw:
  p.goto('http://localhost:8077/')
  try:
   p.wait_for_selector('#play')
-  p.locator('#play').evaluate('b=>b.click()')
+  p.locator('#play').click()
   p.wait_for_selector('#memories')
   p.wait_for_function("document.getElementById('memories').querySelector('p').textContent.length>10")
   print('slideshow')
+  p.wait_for_function("document.querySelector('#memories p').textContent.startsWith('That morning')")
   p.locator('#memories button').last.evaluate('b=>b.click()')
   p.wait_for_selector('#lesson')
   p.locator('#lesson button').evaluate('b=>b.click()')
@@ -25,7 +26,7 @@ with sync_playwright() as pw:
   print('Rendered',img.size,img.getextrema())
   assert len(set(img.resize((96,64)).getdata()))>120
   p.evaluate("document.getElementById('journal').click()")
-  p.get_by_text('The Ashes of Home',exact=True).first.evaluate('b=>b.click()')
+  p.get_by_role('button',name='The Ashes of Home',exact=True).evaluate('b=>b.click()')
   p.wait_for_selector('text=Track this chapter')
   assert not errors,errors
   print('Campaign passed')
