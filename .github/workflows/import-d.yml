@@ -1,0 +1,27 @@
+name: Import verified D snapshot
+on:
+  push:
+    paths: ['.github/workflows/import-d.yml']
+permissions:
+  contents: write
+jobs:
+  copy:
+    if: github.repository == 'TheRopeOfGod/Dunes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy static files from pinned public revision
+        run: |
+          set -eu
+          mkdir -p frontier
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/TheRopeOfGod/D/2077223ba6167ccc48c70a707c41ffc9476b4848/game-base.html' -o 'frontier/game-base.html'
+          test "$(git hash-object 'frontier/game-base.html')" = '5299d45262e5217e3578a8af13060ba95fa06f07'
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/TheRopeOfGod/D/2077223ba6167ccc48c70a707c41ffc9476b4848/index%205.html' -o 'frontier/index 5.html'
+          test "$(git hash-object 'frontier/index 5.html')" = 'f249745df71cc45892b45a30dd23e33bbd483dd1'
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/TheRopeOfGod/D/2077223ba6167ccc48c70a707c41ffc9476b4848/index.html' -o 'frontier/index.html'
+          test "$(git hash-object 'frontier/index.html')" = '517e8481c95de8f8a74e46035f07216d4c17fa95'
+          git add frontier
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Import all three verified files from D at 2077223"
+          git push origin HEAD:main
